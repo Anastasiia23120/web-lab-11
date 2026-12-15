@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Лабораторна робота №11 — jQuery та JSON</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="page-wrapper">
+      <header class="top-bar">
+        <div>
+          <span class="lab-badge"
+            >Лабораторна робота №11 — jQuery &amp; JSON</span
+          >
+          <h1>Електронний каталог видань кафедри</h1>
+          <p class="subtitle">
+            Виконала: студентка групи ІТ-41/1 Медведь Анастасія Богданівна
+          </p>
+        </div>
+
+        <div class="status-pill" id="statusPill">
+          <span class="status-dot is-loading" id="statusDot"></span>
+          <span id="statusText">Завантаження JSON...</span>
+        </div>
+      </header>
+
+      <section class="controls-panel" aria-label="Панель пошуку та фільтрації">
+        <div class="search-box">
+          <label for="searchInput" class="sr-only"
+            >Пошук за назвою або автором</label
+          >
+          <input
+            type="text"
+            id="searchInput"
+            class="search-input"
+            placeholder="Пошук за назвою, автором або ключовим словом..."
+            autocomplete="off"
+          />
+          <button
+            type="button"
+            id="clearSearchBtn"
+            class="clear-btn"
+            title="Очистити пошук"
+            hidden
+          >
+            ✕
+          </button>
+        </div>
+
+        <div class="filters-row">
+          <div
+            class="filter-group"
+            id="categoryFilters"
+            role="group"
+            aria-label="Фільтр за категорією"
+          >
+            <button type="button" class="filter-btn active" data-category="all">
+              Усі категорії
+            </button>
+          </div>
+
+          <div class="select-controls">
+            <select
+              id="statusFilter"
+              class="control-select"
+              aria-label="Фільтр за статусом"
+            >
+              <option value="all">Статус: усі</option>
+              <option value="available">Лише в наявності</option>
+              <option value="borrowed">Видані читачам</option>
+            </select>
+
+            <select
+              id="sortSelect"
+              class="control-select"
+              aria-label="Сортування записів"
+            >
+              <option value="default">Сортування: за замовчуванням</option>
+              <option value="rating-desc">За рейтингом (спадання)</option>
+              <option value="year-desc">За роком (новіші)</option>
+              <option value="title-asc">За назвою (А → Я)</option>
+            </select>
+
+            <button type="button" id="resetFiltersBtn" class="reset-btn">
+              Скинути
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <div id="feedbackBanner" class="feedback-banner" aria-live="polite">
+        Дані завантажуються з файлу <strong>data.json</strong> засобами jQuery.
+      </div>
+
+      <main class="catalog-section">
+        <div class="section-header">
+          <h2>Знайдені записи</h2>
+          <div class="stats-group">
+            <span id="availableCountTag" class="pink-tag">В наявності: 0</span>
+            <span id="resultsCountTag" class="neutral-tag"
+              >Показано: 0 із 0</span
+            >
+          </div>
+        </div>
+
+        <div id="recordsGrid" class="records-grid"></div>
+      </main>
+
+      <footer class="footer-note">
+        Виконала: студентка групи ІТ-41/1 Медведь Анастасія Богданівна
+      </footer>
+    </div>
+
+    <div id="detailsModal" class="modal-backdrop" hidden>
+      <div
+        class="modal-card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modalTitle"
+      >
+        <button
+          type="button"
+          id="closeModalBtn"
+          class="modal-close"
+          aria-label="Закрити вікно"
+        >
+          ✕
+        </button>
+        <div id="modalBody"></div>
+      </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
